@@ -151,7 +151,7 @@ export default function Page() {
         <TableBody>
           { Array.from({length : numberOfPoint}, (_, idx) => {
             return (
-                <TableRow className={`${isChecked[idx] ? "bg-slate-200" : "" }`}>
+                <TableRow key={idx} className={`${isChecked[idx] ? "bg-slate-200" : "" }`}>
                 <TableCell align="center" className="w-10">
                   <Checkbox  name={`${idx}check`} onChange={(e) => onChangeHandle(e)}
                             checked={isChecked[idx]}/>

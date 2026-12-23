@@ -107,7 +107,7 @@ export default function Page() {
 
                 <TableBody>
                   {result.map((item, index) => (
-                    <TableRow>
+                    <TableRow key={index}>
                       <TableCell align="center">{index+1}</TableCell>
                       <TableCell align="center">{item.toFixed(9)}</TableCell>
                       <TableCell align="center">{error[index].toFixed(6)}%</TableCell>

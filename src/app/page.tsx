@@ -45,7 +45,7 @@ export default function Home() {
       <Card className="w-11/12 max-w-sm mx-auto p-4 mt-7 mb-4 shadow-lg rounded-lg" style={cardStyle}>
       <h1 className="text-center font-bold" style={{ color: '#123456', fontSize: '1.5rem', fontWeight: 'bold' }}>Linear Algebra</h1>
         <div className='text-left mt-2'>
-          <a href="/linear-algebra/cramer-rule" style={linkStyle}>- Cramer's Rule</a>
+          <a href="/linear-algebra/cramer-rule" style={linkStyle}>- Cramer&apos;s Rule</a>
           <br />
           <a href="/linear-algebra/gauss-elimination" style={linkStyle}>- Gauss Elimination</a>
           <br />
@@ -64,7 +64,7 @@ export default function Home() {
       <Card className="w-11/12 max-w-sm mx-auto p-4 mt-7 mb-4 shadow-lg rounded-lg" style={cardStyle}>
       <h1 className="text-center font-bold" style={{ color: '#123456', fontSize: '1.5rem', fontWeight: 'bold' }}>Interpolation</h1>
       <div className='text-left mt-6'>
-        <a href="/interpolation/newton" style={linkStyle}>- Newton's Divide Difference</a>
+        <a href="/interpolation/newton" style={linkStyle}>- Newton&apos;s Divide Difference</a>
         <br />
         <a href="/interpolation/lagrange" style={linkStyle}>- Lagrange</a>
         <br />

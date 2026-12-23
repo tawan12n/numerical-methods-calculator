@@ -135,7 +135,7 @@ export default function Page() {
       <Navbar />
       <Card className="w-11/12 max-w-xl mx-auto p-4 mt-6 mb-4 shadow-lg rounded-lg">
         <h1 className="text-2xl font-bold mt-4 mb-4 text-center">
-          Newton's Divided Difference
+          Newton&apos;s Divided Difference
         </h1>
         <input
           type="number"

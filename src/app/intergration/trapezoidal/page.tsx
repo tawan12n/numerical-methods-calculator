@@ -33,7 +33,7 @@ function trapezoidal(
   return { result, error };
 }
 
-export default function page() {
+export default function Page() {
   const [fx, setFx] = useState("");
   const [a, setA] = useState<number>(0);
   const [b, setB] = useState<number>(0);

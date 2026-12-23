@@ -87,7 +87,7 @@ export default function Page() {
                 <thead>
                     <tr>
                         <th className="px-4 py-2">Method</th>
-                        <th className="px-4 py-2">f'({x})</th>
+                        <th className="px-4 py-2">f&apos;({x})</th>
                         <th className="px-4 py-2">True error</th>
                     </tr>
                 </thead>

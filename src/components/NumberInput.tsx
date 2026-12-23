@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 type Props = {
   value: number;
@@ -11,9 +11,12 @@ type Props = {
 export default function NumberInput({ value, onChange, label, className = "" }: Props) {
   const [text, setText] = useState(String(value));
 
-  useEffect(() => {
-    setText((current) => (Number(current) === value ? current : String(value)));
-  }, [value]);
+  // Show a value set from outside, such as a random matrix, without touching what is being typed.
+  const [shownValue, setShownValue] = useState(value);
+  if (value !== shownValue) {
+    setShownValue(value);
+    if (Number(text) !== value) setText(String(value));
+  }
 
   return (
     <input

@@ -14,9 +14,11 @@ A web calculator for numerical methods, built with Next.js and TypeScript. Enter
 
 ## Tech stack
 
-Next.js 13 (App Router), React 18, TypeScript, Tailwind CSS, MUI, math.js, Prisma and MySQL.
+Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS, MUI, math.js, Prisma and MySQL.
 
 ## Getting started
+
+Requires Node.js 20.9 or newer.
 
 ```bash
 npm install

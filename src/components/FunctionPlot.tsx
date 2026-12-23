@@ -16,7 +16,7 @@ export default function FunctionPlot({ points }: { points: GraphPoint[] }) {
             marker: { color: "red" },
           },
         ]}
-        layout={{ width: 500, height: 450, title: "Graph" }}
+        layout={{ width: 500, height: 450, title: { text: "Graph" } }}
       />
     </div>
   );

@@ -47,11 +47,25 @@ export default function Page() {
   const [x, setX] = useState("");
   const [result, setResult] = useState<number>(0);
 
+  function onNumberOfPointChange(value : string) {
+    const count = Math.max(0, Math.floor(Number(value)));
+    setNumberOfPoint(count);
+    // Grow the stored points to match; existing values are kept.
+    setGivenData((prev) => [
+      ...prev,
+      ...Array.from({length : Math.max(0, count - prev.length)}, () => new Coordinate([NaN], NaN)),
+    ]);
+    setIsChecked((prev) => [
+      ...prev,
+      ...Array.from({length : Math.max(0, count - prev.length)}, () => false),
+    ]);
+  }
+
   function onChangeHandle( e : React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
     const { name, value } = e.target;
 
     if ( name.includes('x') ) {
-      const i = Number(name[1]);
+      const i = Number(name.slice(1));
       setGivenData((prev) => {
         const next = [...prev];
         next[i].x[0] = Number(value);
@@ -60,7 +74,7 @@ export default function Page() {
     }
 
     if ( name.includes('y') ) {
-      const i = Number(name[1]);
+      const i = Number(name.slice(1));
 
       setGivenData((prev) => {
         const next = [...prev];
@@ -70,7 +84,7 @@ export default function Page() {
     }
 
     if ( name.includes('check') ) {
-      const i = Number(name[0]);
+      const i = parseInt(name, 10);
       setIsChecked((prev) => {
         const next = [...prev];
         next[i] = !prev[i];
@@ -124,7 +138,7 @@ export default function Page() {
     <TextField id="outlined-basic" label='number of point' variant="outlined"
         type="number"
         value={numberOfPoint}
-        onChange={(e) => setNumberOfPoint(Number(e.target.value))}
+        onChange={(e) => onNumberOfPointChange(e.target.value)}
         className="w-1/1 mt-4"
     />
     </div>
@@ -162,6 +176,7 @@ export default function Page() {
                 <TableCell align="center">
                   <TextField className="w-36" id="outlined-basic" label={`x${idx}`} variant="outlined" 
                               name={`x${idx}`} 
+                              defaultValue={Number.isNaN(givenData[idx].x[0]) ? "" : givenData[idx].x[0]}
                               required
                               type="number"                            
                              onChange={(e) => onChangeHandle(e)}/>
@@ -170,6 +185,7 @@ export default function Page() {
                 <TableCell align="center">
                   <TextField className="w-36" id="outlined-basic" label={`y${idx}`} variant="outlined" 
                              name={`y${idx}`}
+                             defaultValue={Number.isNaN(givenData[idx].y) ? "" : givenData[idx].y}
                              required
                              type="number"                            
                              onChange={(e) => onChangeHandle(e)}/>

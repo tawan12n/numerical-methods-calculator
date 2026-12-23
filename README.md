@@ -48,6 +48,8 @@ src/app/interpolation    Interpolation pages
 src/app/intergration     Integration pages
 src/app/differentiation  Differentiation page
 src/app/api              API routes
+src/components           Shared page layouts and inputs
+src/lib                  Shared numeric helpers
 prisma/                  Database schema
 backend/                 Standalone Express server, not used by the web app
 ```

@@ -1,109 +1,88 @@
 "use client";
 
-import { evaluate, derivative } from "mathjs";
+import { derivative } from "mathjs";
 import { useState } from "react";
-import "../../app/globals.css"
+import { TextField } from "@mui/material";
+import "../globals.css";
+import MethodCard from "../../components/MethodCard";
+import { errorMessage, evaluateAt, formatNumber, percentError, toNumber } from "../../lib/numeric";
 
-function Differentiation(fx: string, x: number, h: number) : {result:number[], error:number[], diff:number} {
-    let error: number [] = [];
-    let result: number [] = [];
-    Number(fx);
+type Answer = { x: number; exact: number; rows: { name: string; value: number; error: number }[] };
 
-    const diff = derivative(fx, 'x');
+function Differentiation(fx: string, x: number, h: number): Answer {
+  if (h === 0) throw new Error("h must not be 0.");
 
-    const fxi_s1: number = evaluate(fx, { x: x-h });
-    const fxi: number = evaluate(fx, { x: x });
-    const fxi_p1: number = evaluate(fx, { x: x+h });
-    
-    const forward: number = (fxi_p1 - fxi) / h;
-    const backward: number = (fxi - fxi_s1) / h;
-    const central: number = (fxi_p1 - fxi_s1) / (2*h);
-    result.push(forward, backward, central);
+  const exact = evaluateAt(derivative(fx, "x").toString(), x);
+  const previous = evaluateAt(fx, x - h);
+  const current = evaluateAt(fx, x);
+  const next = evaluateAt(fx, x + h);
 
-    for(let i=0; i<3; i++){
-        error[i] = Math.abs((diff.evaluate({x}) - result[i]) / diff.evaluate({x})) * 100;
-    }
-
-    return {result, error, diff:diff.evaluate({x})};
+  const row = (name: string, value: number) => ({ name, value, error: percentError(exact, value) });
+  return {
+    x,
+    exact,
+    rows: [
+      row("Forward", (next - current) / h),
+      row("Backward", (current - previous) / h),
+      row("Central", (next - previous) / (2 * h)),
+    ],
+  };
 }
 
 export default function Page() {
   const [fx, setFx] = useState("");
   const [x, setX] = useState("");
   const [h, setH] = useState("");
-  const [diff, setDiff] = useState("");
-  const [error, setError] = useState<number[]>([]);
-  const [result, setResult] = useState<number[]>([]);
+  const [answer, setAnswer] = useState<Answer | null>(null);
+  const [message, setMessage] = useState("");
 
-  const cal = () => {
-    console.log(fx, x, h)
-    const value = Differentiation(fx, Number(x), Number(h));
-    setResult(value.result);
-    setError(value.error);
+  const calculate = () => {
+    setAnswer(null);
+    setMessage("");
+    try {
+      if (!fx.trim()) throw new Error("Please enter f(x).");
+      setAnswer(Differentiation(fx, toNumber(x, "x"), toNumber(h, "h")));
+    } catch (error) {
+      setMessage(errorMessage(error));
+    }
   };
 
-  const word = ["Forward", "Backward", "Central"];
-
   return (
-    <div className="p-4">
-      <h1 className="text-2xl font-bold mb-4 text-center">First Divided Differentiation</h1>
-      <div className="flex items-center mb-4">
-      <input
-        type="text"
-        placeholder="f(x)"
-        value={fx}
-        onChange={(e) => setFx(e.target.value)}
-        className="w-1/3 p-2 border border-gray-300 rounded mr-2"
-      />
-
-      <input
-        type="number"
-        placeholder="x"
-        value={x}
-        onChange={(e) => setX(e.target.value)}
-        className="w-1/3 p-2 border border-gray-300 rounded mr-2"
-      />
-
-      <input
-        type="number"
-        placeholder="h"
-        value={h}
-        onChange={(e) => setH(e.target.value)}
-        className="w-1/3 p-2 border border-gray-300 rounded mr-2"
-      />
-
-      <button onClick={cal} className="bg-blue-500 text-white p-2 rounded">
-        Calculate
-      </button>
-
+    <MethodCard title="First Divided Difference" message={message}>
+      <div className="flex flex-wrap">
+        <TextField label="f(x)" required value={fx} onChange={(e) => setFx(e.target.value)} className="w-full" />
+        <TextField label="x" type="number" inputProps={{ step: "any" }} required value={x} onChange={(e) => setX(e.target.value)} className="w-36 mr-4 mt-4" />
+        <TextField label="h" type="number" inputProps={{ step: "any" }} required value={h} onChange={(e) => setH(e.target.value)} className="w-36 mr-4 mt-4" />
+        <button onClick={calculate} className="btn btn-4 w-36 mt-4 bg-blue-500 text-white p-2 rounded">
+          Calculate
+        </button>
       </div>
 
-      {result ? (
+      {answer ? (
         <>
-          <p className="text-xl font-bold mb-4">Exact value of f({x}): {diff} </p>
-          
-          <div className="mx-auto">
-            <table className="table-auto">
-                <thead>
-                    <tr>
-                        <th className="px-4 py-2">Method</th>
-                        <th className="px-4 py-2">f&apos;({x})</th>
-                        <th className="px-4 py-2">True error</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {result.map((item, index) => (
-                        <tr key={index}>
-                            <td className="border px-4 py-2">{word[index]}</td>
-                            <td className="border px-4 py-2">{item}</td>
-                            <td className="border px-4 py-2">{error[index]} %</td>
-                        </tr>
-                    ))}
-                </tbody>
-            </table>
-          </div>
+          <p className="text-xl font-bold mb-4 mt-4">
+            Exact value of f&apos;({answer.x}): {formatNumber(answer.exact)}
+          </p>
+          <table className="table-auto">
+            <thead>
+              <tr>
+                <th className="px-4 py-2">Method</th>
+                <th className="px-4 py-2">f&apos;({answer.x})</th>
+                <th className="px-4 py-2">True error (%)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {answer.rows.map((row) => (
+                <tr key={row.name}>
+                  <td className="border px-4 py-2">{row.name}</td>
+                  <td className="border px-4 py-2">{formatNumber(row.value)}</td>
+                  <td className="border px-4 py-2">{formatNumber(row.error)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </>
       ) : null}
-    </div>
+    </MethodCard>
   );
 }

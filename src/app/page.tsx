@@ -35,7 +35,7 @@ export default function Home() {
           <br />
           <a href="/ROE/newton-raphson" style={linkStyle}>- Newton Raphson</a>
           <br />
-          <a href="/ROE/one-point" style={linkStyle}>- One-Point Interation</a>
+          <a href="/ROE/one-point" style={linkStyle}>- One-Point Iteration</a>
           <br />
           <a href="/ROE/secant" style={linkStyle}>- Secant Method</a>
           <br />
@@ -68,7 +68,7 @@ export default function Home() {
       <Card className="w-11/12 max-w-sm mx-auto p-4 mt-7 mb-4 shadow-lg rounded-lg" style={cardStyle}>
       <h1 className="text-center font-bold" style={{ color: '#123456', fontSize: '1.5rem', fontWeight: 'bold' }}>Interpolation</h1>
       <div className='text-left mt-6'>
-        <a href="/interpolation/newton" style={linkStyle}>- Newton&apos;s Divide Difference</a>
+        <a href="/interpolation/newton" style={linkStyle}>- Newton&apos;s Divided Difference</a>
         <br />
         <a href="/interpolation/lagrange" style={linkStyle}>- Lagrange</a>
         <br />
@@ -77,9 +77,9 @@ export default function Home() {
       </div>
 
       <Card className="w-11/12 max-w-sm mx-auto p-4 mt-7 mb-4 shadow-lg rounded-lg" style={cardStyle}>
-        <h1 className="text-center font-bold" style={{ color: '#123456', fontSize: '1.5rem', fontWeight: 'bold' }}>Intergration</h1>
+        <h1 className="text-center font-bold" style={{ color: '#123456', fontSize: '1.5rem', fontWeight: 'bold' }}>Integration</h1>
         <div className='text-left mt-6'>
-          <a href="/intergration/trapezoidal" style={linkStyle}>Trapezoidal</a>
+          <a href="/intergration/trapezoidal" style={linkStyle}>- Trapezoidal</a>
         </div>
 
       </Card>

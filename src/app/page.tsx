@@ -51,6 +51,8 @@ export default function Home() {
           <br />
           <a href="/linear-algebra/gauss-jordan" style={linkStyle}>- Gauss Jordan</a>
           <br />
+          <a href="/linear-algebra/matrix-inversion" style={linkStyle}>- Matrix Inversion</a>
+          <br />
           <a href="/linear-algebra/LU-decomposition" style={linkStyle}>- LU Decomposition</a>
           <br />
           <a href="/linear-algebra/cholesky-decomposition" style={linkStyle}>- Cholesky Decomposition</a>
@@ -58,6 +60,8 @@ export default function Home() {
           <a href="/linear-algebra/jacobi" style={linkStyle}>- Jacobi Iteration</a>
           <br />
           <a href="/linear-algebra/gauss-seidel" style={linkStyle}>- Gauss Seidel Iteration</a>
+          <br />
+          <a href="/linear-algebra/conjugate-gradient" style={linkStyle}>- Conjugate Gradient</a>
         </div>
       </Card>
       
@@ -78,6 +82,13 @@ export default function Home() {
           <a href="/intergration/trapezoidal" style={linkStyle}>Trapezoidal</a>
         </div>
 
+      </Card>
+
+      <Card className="w-11/12 max-w-sm mx-auto p-4 mt-7 mb-4 shadow-lg rounded-lg" style={cardStyle}>
+        <h1 className="text-center font-bold" style={{ color: '#123456', fontSize: '1.5rem', fontWeight: 'bold' }}>Differentiation</h1>
+        <div className='text-left mt-6'>
+          <a href="/differentiation" style={linkStyle}>- First Divided Difference</a>
+        </div>
       </Card>
               
     </div>

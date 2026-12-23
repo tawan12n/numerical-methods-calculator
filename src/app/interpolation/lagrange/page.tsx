@@ -100,7 +100,7 @@ export default function Page() {
     });
     // console.log(givenData);
     // console.log(isChecked);
-  }, [givenData, isChecked])
+  }, [givenData, isChecked, numberOfPoint])
   
 
   const cal = () => {
